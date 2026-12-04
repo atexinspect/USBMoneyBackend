@@ -6,6 +6,7 @@ namespace USBMoneyBackend.Data;
 public class FinanceDbContext(DbContextOptions<FinanceDbContext> options) : DbContext(options)
 {
     public DbSet<Account> Accounts => Set<Account>();
+    public DbSet<Category> Categories => Set<Category>();
     public DbSet<FinanceTransaction> Transactions => Set<FinanceTransaction>();
     public DbSet<DirectDebit> DirectDebits => Set<DirectDebit>();
     public DbSet<DeletedOccurrence> DeletedOccurrences => Set<DeletedOccurrence>();
@@ -24,6 +25,12 @@ public class FinanceDbContext(DbContextOptions<FinanceDbContext> options) : DbCo
             entity.ToTable(nameof(Accounts), table => table.HasTrigger(UpdatedAtTriggerName(nameof(Accounts))));
             entity.Property(item => item.Name).HasMaxLength(200);
             entity.Property(item => item.OpeningBalance).HasPrecision(18, 2);
+        });
+
+        modelBuilder.Entity<Category>(entity =>
+        {
+            entity.ToTable(nameof(Categories), table => table.HasTrigger(UpdatedAtTriggerName(nameof(Categories))));
+            entity.Property(item => item.Name).HasMaxLength(200);
         });
 
         modelBuilder.Entity<FinanceTransaction>(entity =>

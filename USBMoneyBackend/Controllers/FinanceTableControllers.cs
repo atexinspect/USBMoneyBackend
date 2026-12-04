@@ -21,6 +21,10 @@ public abstract class FinanceTableController<TEntity> : TableController<TEntity>
 public sealed class AccountsController(FinanceDbContext context, ILogger<AccountsController> logger)
     : FinanceTableController<Account>(context, logger);
 
+[Route("tables/categories")]
+public sealed class CategoriesController(FinanceDbContext context, ILogger<CategoriesController> logger)
+    : FinanceTableController<Category>(context, logger);
+
 [Route("tables/transactions")]
 public sealed class TransactionsController(FinanceDbContext context, ILogger<TransactionsController> logger)
     : FinanceTableController<FinanceTransaction>(context, logger);

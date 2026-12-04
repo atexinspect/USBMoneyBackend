@@ -149,10 +149,22 @@
         "httpsOnly": true,
         "siteConfig": {
           "appSettings": [
-            { "name": "PROJECT", "value": "USBMoneyBackend/USBMoneyBackend.csproj" },
-            { "name": "Sync__ApiKey", "value": "[parameters('syncApiKey')]" },
-            { "name": "ConnectionStrings__FinanceDatabase", "value": "[format('Server=tcp:{0},1433;Initial Catalog={1};User ID={2};Password={3};Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;', reference(resourceId('Microsoft.Sql/servers', variables('sqlserverName'))).fullyQualifiedDomainName, variables('databaseName'), parameters('sqlAdministratorLogin'), parameters('sqlPassword'))]" },
-            { "name": "Database__MigrateOnStartup", "value": "true" }
+            {
+              "name": "PROJECT",
+              "value": "USBMoneyBackend/USBMoneyBackend.csproj"
+            },
+            {
+              "name": "Sync__ApiKey",
+              "value": "[parameters('syncApiKey')]"
+            },
+            {
+              "name": "ConnectionStrings__FinanceDatabase",
+              "value": "[format('Server=tcp:{0},1433;Initial Catalog={1};User ID={2};Password={3};Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;', reference(resourceId('Microsoft.Sql/servers', variables('sqlserverName'))).fullyQualifiedDomainName, variables('databaseName'), parameters('sqlAdministratorLogin'), parameters('sqlPassword'))]"
+            },
+            {
+              "name": "Database__MigrateOnStartup",
+              "value": "true"
+            }
           ]
         }
       },

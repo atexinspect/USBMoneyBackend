@@ -23,6 +23,11 @@ public class Account : FinanceEntity
     public AccountType Type { get; set; }
 }
 
+public class Category : FinanceEntity
+{
+    public string Name { get; set; } = string.Empty;
+}
+
 public class FinanceTransaction : FinanceEntity
 {
     public Guid AccountId { get; set; }
