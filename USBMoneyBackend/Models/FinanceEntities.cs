@@ -51,6 +51,7 @@ public class DirectDebit : FinanceEntity
     public PaymentFrequency Frequency { get; set; }
     public DateOnly FirstDueDate { get; set; }
     public int OccurrencesPosted { get; set; }
+    public int Term { get; set; }
     public bool IsActive { get; set; }
     public TransactionKind Kind { get; set; }
     public Guid? DestinationAccountId { get; set; }
@@ -61,6 +62,16 @@ public class DeletedOccurrence : FinanceEntity
 {
     public Guid DirectDebitId { get; set; }
     public DateOnly DueDate { get; set; }
+}
+
+public enum ReminderFrequency { Weekly, Fortnightly, Monthly, Quarterly, Yearly }
+
+public class Reminder : FinanceEntity
+{
+    public DateOnly Date { get; set; }
+    public string Description { get; set; } = string.Empty;
+    public string Comment { get; set; } = string.Empty;
+    public ReminderFrequency Frequency { get; set; }
 }
 
 public class ClearedTransaction : FinanceEntity

@@ -40,3 +40,7 @@ public sealed class DeletedOccurrencesController(FinanceDbContext context, ILogg
 [Route("tables/clearedtransactions")]
 public sealed class ClearedTransactionsController(FinanceDbContext context, ILogger<ClearedTransactionsController> logger)
     : FinanceTableController<ClearedTransaction>(context, logger);
+
+[Route("tables/reminders")]
+public sealed class RemindersController(FinanceDbContext context, ILogger<RemindersController> logger)
+    : FinanceTableController<Reminder>(context, logger);

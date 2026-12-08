@@ -11,6 +11,7 @@ public class FinanceDbContext(DbContextOptions<FinanceDbContext> options) : DbCo
     public DbSet<DirectDebit> DirectDebits => Set<DirectDebit>();
     public DbSet<DeletedOccurrence> DeletedOccurrences => Set<DeletedOccurrence>();
     public DbSet<ClearedTransaction> ClearedTransactions => Set<ClearedTransaction>();
+    public DbSet<Reminder> Reminders => Set<Reminder>();
 
     // Each table has an AFTER INSERT, UPDATE trigger (created in the InitialCreate migration)
     // that maintains UpdatedAt, which the Datasync service uses for incremental sync.
@@ -45,6 +46,7 @@ public class FinanceDbContext(DbContextOptions<FinanceDbContext> options) : DbCo
             entity.ToTable(nameof(DirectDebits), table => table.HasTrigger(UpdatedAtTriggerName(nameof(DirectDebits))));
             entity.Property(item => item.Amount).HasPrecision(18, 2);
             entity.Property(item => item.Category).HasMaxLength(200);
+            entity.Property(item => item.Term).HasDefaultValue(0);
         });
 
         modelBuilder.Entity<DeletedOccurrence>(entity =>
@@ -52,5 +54,12 @@ public class FinanceDbContext(DbContextOptions<FinanceDbContext> options) : DbCo
 
         modelBuilder.Entity<ClearedTransaction>(entity =>
             entity.ToTable(nameof(ClearedTransactions), table => table.HasTrigger(UpdatedAtTriggerName(nameof(ClearedTransactions)))));
+
+        modelBuilder.Entity<Reminder>(entity =>
+        {
+            entity.ToTable(nameof(Reminders), table => table.HasTrigger(UpdatedAtTriggerName(nameof(Reminders))));
+            entity.Property(item => item.Description).HasMaxLength(200);
+            entity.Property(item => item.Comment).HasMaxLength(2000);
+        });
     }
 }
