@@ -4,7 +4,7 @@
   "parameters": {
     "skuName": {
       "type": "string",
-      "defaultValue": "B1",
+      "defaultValue": "F1",
       "allowedValues": [
         "F1",
         "D1",
